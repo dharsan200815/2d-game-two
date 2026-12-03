@@ -29,7 +29,8 @@
   ];
   const player = {
     x: 48, y: 416, w: 25, h: 43, vx: 0, vy: 0,
-    speed: 235, jump: 510, onGround: false, facing: 1, invulnerable: 0
+    speed: 235, acceleration: 1450, friction: 1750, jump: 510,
+    onGround: false, facing: 1, invulnerable: 0, walkTime: 0, idleTime: 0
   };
   const game = { lives: 3, collected: 0, state: "playing", time: 0, lastTime: 0 };
   const lanterns = [58, 244, 458, 680, 865, 934];
@@ -55,6 +56,9 @@
     player.y = 416;
     player.vx = 0;
     player.vy = 0;
+    player.onGround = false;
+    player.walkTime = 0;
+    player.idleTime = 0;
     player.invulnerable = 1.2;
   }
 
@@ -102,27 +106,66 @@
 
     const left = keys.has("arrowleft") || keys.has("a");
     const right = keys.has("arrowright") || keys.has("d");
-    player.vx = (right ? 1 : 0) - (left ? 1 : 0);
-    if (player.vx !== 0) player.facing = Math.sign(player.vx);
-    player.x += player.vx * player.speed * delta;
-    player.x = Math.max(0, Math.min(WIDTH - player.w, player.x));
+    const direction = (right ? 1 : 0) - (left ? 1 : 0);
+    if (direction !== 0) {
+      player.vx += direction * player.acceleration * delta;
+      player.vx = Math.max(-player.speed, Math.min(player.speed, player.vx));
+      player.facing = direction;
+    } else if (player.vx > 0) {
+      player.vx = Math.max(0, player.vx - player.friction * delta);
+    } else if (player.vx < 0) {
+      player.vx = Math.min(0, player.vx + player.friction * delta);
+    }
+
+    const previousX = player.x;
+    player.x += player.vx * delta;
+    for (const platform of platforms) {
+      const verticalOverlap = player.y + player.h > platform.y && player.y < platform.y + platform.h;
+      if (!verticalOverlap || player.x + player.w <= platform.x || player.x >= platform.x + platform.w) continue;
+      if (player.vx > 0 && previousX + player.w <= platform.x) {
+        player.x = platform.x - player.w;
+        player.vx = 0;
+      } else if (player.vx < 0 && previousX >= platform.x + platform.w) {
+        player.x = platform.x + platform.w;
+        player.vx = 0;
+      }
+    }
+    if (player.x < 0) {
+      player.x = 0;
+      player.vx = 0;
+    } else if (player.x > WIDTH - player.w) {
+      player.x = WIDTH - player.w;
+      player.vx = 0;
+    }
 
     const previousBottom = player.y + player.h;
+    const previousTop = player.y;
     player.vy += GRAVITY * delta;
     player.y += player.vy * delta;
     player.onGround = false;
 
-    if (player.vy >= 0) {
-      for (const platform of platforms) {
-        const bottom = player.y + player.h;
-        if (previousBottom <= platform.y && bottom >= platform.y &&
-            player.x + player.w > platform.x && player.x < platform.x + platform.w) {
-          player.y = platform.y - player.h;
-          player.vy = 0;
-          player.onGround = true;
-          break;
-        }
+    for (const platform of platforms) {
+      const overlapsPlatform = player.x + player.w > platform.x && player.x < platform.x + platform.w;
+      if (!overlapsPlatform) continue;
+      const bottom = player.y + player.h;
+      if (player.vy >= 0 && previousBottom <= platform.y && bottom >= platform.y) {
+        player.y = platform.y - player.h;
+        player.vy = 0;
+        player.onGround = true;
+        break;
       }
+      if (player.vy < 0 && previousTop >= platform.y + platform.h && player.y <= platform.y + platform.h) {
+        player.y = platform.y + platform.h;
+        player.vy = 0;
+        break;
+      }
+    }
+
+    if (player.onGround && Math.abs(player.vx) > 8) {
+      player.walkTime += delta * Math.min(Math.abs(player.vx) / player.speed, 1);
+      player.idleTime = 0;
+    } else {
+      player.idleTime += delta;
     }
 
     for (const gem of collectibles) {
@@ -400,25 +443,54 @@
     if (player.invulnerable > 0 && Math.floor(game.time * 12) % 2 === 0) return;
     const x = player.x;
     const y = player.y;
+    const walking = player.onGround && Math.abs(player.vx) > 8;
+    const phase = player.walkTime * 13;
+    const stride = walking ? Math.sin(phase) : 0;
+    const idleBob = walking ? 0 : Math.sin(player.idleTime * 3) * 0.7;
+    const bodyBounce = walking ? Math.abs(Math.sin(phase * 2)) * 1.2 : idleBob;
     ctx.save();
-    ctx.translate(x + player.w / 2, y);
+    ctx.translate(x + player.w / 2, y + bodyBounce);
     ctx.scale(player.facing, 1);
     ctx.fillStyle = "rgba(13, 24, 24, .28)";
     ctx.beginPath();
-    ctx.ellipse(0, player.h + 2, 15, 4, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, player.h + 2 - bodyBounce, 15 - Math.abs(stride), 4, 0, 0, Math.PI * 2);
     ctx.fill();
+
+    ctx.save();
+    ctx.translate(-7, 23);
+    ctx.rotate(walking ? -stride * 0.42 : Math.sin(player.idleTime * 2) * 0.035);
+    ctx.fillStyle = "#bd7655";
+    ctx.fillRect(-2, -2, 5, 13);
+    ctx.restore();
+    ctx.save();
+    ctx.translate(7, 23);
+    ctx.rotate(walking ? stride * 0.42 : -Math.sin(player.idleTime * 2) * 0.035);
+    ctx.fillStyle = "#bd7655";
+    ctx.fillRect(-2, -2, 5, 13);
+    ctx.restore();
+
+    ctx.save();
+    ctx.translate(-5, 35);
+    ctx.rotate(walking ? stride * 0.48 : 0);
+    ctx.fillStyle = "#283c38";
+    ctx.fillRect(-3, 0, 7, 7);
+    ctx.fillStyle = "#d5b66f";
+    ctx.fillRect(-4, 5, 9, 3);
+    ctx.restore();
+    ctx.save();
+    ctx.translate(5, 35);
+    ctx.rotate(walking ? -stride * 0.48 : 0);
+    ctx.fillStyle = "#283c38";
+    ctx.fillRect(-3, 0, 7, 7);
+    ctx.fillStyle = "#d5b66f";
+    ctx.fillRect(-4, 5, 9, 3);
+    ctx.restore();
 
     ctx.fillStyle = "#b94f3f";
     ctx.fillRect(-10, 17, 20, 19);
     ctx.fillStyle = "#d9b66f";
     ctx.fillRect(-10, 19, 20, 3);
     ctx.fillRect(-8, 27, 16, 2);
-    ctx.fillStyle = "#283c38";
-    ctx.fillRect(-9, 35, 7, 7);
-    ctx.fillRect(2, 35, 7, 7);
-    ctx.fillStyle = "#d5b66f";
-    ctx.fillRect(-10, 41, 9, 3);
-    ctx.fillRect(1, 41, 9, 3);
     ctx.fillStyle = "#d9ad7e";
     ctx.beginPath();
     ctx.arc(0, 10, 10, 0, Math.PI * 2);
@@ -428,8 +500,6 @@
     ctx.fillRect(-7, -1, 14, 4);
     ctx.fillStyle = "#e8d3a6";
     ctx.fillRect(3, 10, 2, 2);
-    ctx.fillStyle = "#bd7655";
-    ctx.fillRect(-13, 15, 5, 12);
     ctx.restore();
   }
 
