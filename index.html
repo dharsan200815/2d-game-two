@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b25">
+  <title>Jade Pyrometer — Imperial Terrace Gardens</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Jade Pyrometer home">
+        <span class="wordmark-mark" aria-hidden="true">✦</span>
+        <span>JADE <span class="wordmark-light">PYROMETER</span></span>
+      </a>
+      <p class="location">IMPERIAL TERRACE GARDENS <span>·</span> EASTERN COURT</p>
+      <div class="topbar-note"><span class="status-dot"></span> THE GARDENS ARE AWAKE</div>
+    </header>
+
+    <section class="game-frame" aria-label="Jade Pyrometer game">
+      <canvas id="game" width="960" height="540" aria-label="A platform game in the Imperial Terrace Gardens">
+        Your browser does not support HTML Canvas.
+      </canvas>
+      <div class="game-caption">
+        <span><span class="caption-gem">◆</span> Gather the lost jade flames</span>
+        <span>Find the sun shrine <span class="caption-arrow">↗</span></span>
+      </div>
+    </section>
+
+    <footer class="game-footer">
+      <div class="objective">
+        <span class="objective-icon" aria-hidden="true">◈</span>
+        <span><strong>YOUR PILGRIMAGE</strong><small>Kindle the ancient sun shrine</small></span>
+      </div>
+      <div class="controls" aria-label="Game controls">
+        <span><kbd>←</kbd><kbd>→</kbd> or <kbd>A</kbd><kbd>D</kbd> <small>MOVE</small></span>
+        <span><kbd>SPACE</kbd> <small>JUMP</small></span>
+        <span><kbd>R</kbd> <small>RESTART</small></span>
+      </div>
+      <div class="footer-seal">長生<br><span>LONG LIFE</span></div>
+    </footer>
+
+    <nav class="touch-controls" aria-label="Touch game controls">
+      <button type="button" data-key="ArrowLeft" aria-label="Move left">←</button>
+      <button type="button" data-key="ArrowRight" aria-label="Move right">→</button>
+      <button type="button" data-key="Space" aria-label="Jump">JUMP</button>
+    </nav>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

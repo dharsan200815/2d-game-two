@@ -1,0 +1,154 @@
+:root {
+  color-scheme: dark;
+  --ink: #e8e4d4;
+  --muted: #9da99c;
+  --jade: #8bd1a2;
+  --gold: #d7b76b;
+  --panel: #15232c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(52, 86, 74, .2), transparent 58%),
+    #101920;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.game-shell { width: min(1120px, 100%); }
+
+.topbar {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 15px;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #e8e4d4;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.wordmark-mark { color: var(--gold); font-size: 19px; }
+.wordmark-light { color: #aab8a9; font-weight: 400; }
+.location, .topbar-note { margin: 0; color: #9da99c; font-size: 10px; letter-spacing: .14em; }
+.location span { padding: 0 6px; color: var(--gold); }
+.topbar-note { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: #8bd1a2; box-shadow: 0 0 10px #8bd1a2; }
+
+.game-frame {
+  overflow: hidden;
+  border: 1px solid rgba(208, 194, 147, .35);
+  background: #172a30;
+  box-shadow: 0 22px 65px rgba(0, 0, 0, .38), 0 0 36px rgba(86, 156, 117, .08);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  touch-action: none;
+}
+
+.game-caption {
+  min-height: 37px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 18px;
+  color: #b7c1b2;
+  background: #19272e;
+  font: 10px "Segoe UI", Arial, sans-serif;
+  letter-spacing: .08em;
+}
+
+.caption-gem { margin-right: 7px; color: var(--jade); font-size: 9px; }
+.caption-arrow { margin-left: 5px; color: var(--gold); }
+
+.game-footer {
+  min-height: 77px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px 4px 0;
+}
+
+.objective { display: flex; align-items: center; gap: 12px; }
+.objective-icon { color: var(--gold); font-size: 23px; }
+.objective strong, .objective small { display: block; }
+.objective strong { color: #d8d5c7; font: 10px "Segoe UI", Arial, sans-serif; letter-spacing: .13em; }
+.objective small { margin-top: 5px; color: #8f9b91; font: 12px Georgia, serif; }
+
+.controls { display: flex; gap: 19px; color: #a8b1a7; font: 11px "Segoe UI", Arial, sans-serif; }
+.controls span { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+.controls small { margin-left: 3px; color: #78877e; font-size: 9px; letter-spacing: .1em; }
+kbd {
+  min-width: 21px;
+  padding: 4px 5px;
+  border: 1px solid #435149;
+  border-radius: 3px;
+  color: #cbd1c4;
+  background: #1a282c;
+  font: 10px "Segoe UI", Arial, sans-serif;
+  text-align: center;
+}
+
+.footer-seal { color: #9a8451; font-size: 16px; line-height: 1; text-align: center; }
+.footer-seal span { font: 7px "Segoe UI", Arial, sans-serif; letter-spacing: .13em; }
+
+.touch-controls { display: none; gap: 10px; margin-top: 12px; }
+.touch-controls button {
+  min-width: 58px;
+  min-height: 48px;
+  border: 1px solid #506456;
+  border-radius: 5px;
+  color: #e8e4d4;
+  background: #1a2b30;
+  font: 16px "Segoe UI", Arial, sans-serif;
+  touch-action: none;
+}
+.touch-controls button:last-child { margin-left: auto; color: #b4e8c2; font-size: 11px; letter-spacing: .08em; }
+.touch-controls button:active { background: #315343; }
+
+@media (max-width: 720px) {
+  body { padding: 16px 12px; align-content: center; }
+  .topbar { flex-wrap: wrap; margin-bottom: 10px; }
+  .location { order: 3; width: 100%; font-size: 9px; }
+  .topbar-note { font-size: 8px; }
+  .game-caption { min-height: 33px; padding: 0 10px; font-size: 9px; }
+  .game-footer { min-height: 65px; padding-top: 10px; }
+  .controls { gap: 8px; font-size: 10px; }
+  .controls small { display: none; }
+  .footer-seal { display: none; }
+  .touch-controls { display: flex; }
+}
+
+@media (max-width: 430px) {
+  body { padding: 12px 8px; }
+  .wordmark { font-size: 12px; }
+  .topbar-note { font-size: 7px; letter-spacing: .08em; }
+  .objective small { font-size: 10px; }
+  .objective strong { font-size: 8px; }
+  .controls { gap: 5px; }
+  kbd { min-width: 19px; padding: 4px 3px; }
+}
