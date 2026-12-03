@@ -213,6 +213,9 @@
     drawMountains();
     drawPalace();
     drawPines();
+    drawAncientPillars();
+    drawBackgroundCrystals();
+    drawGardenMist();
     drawClouds();
   }
 
@@ -253,16 +256,46 @@
     ctx.fillRect(401, 155, 157, 21);
     ctx.fillRect(432, 138, 95, 18);
 
+    ctx.fillStyle = "#354b47";
+    ctx.beginPath();
+    ctx.moveTo(282, 250);
+    ctx.lineTo(303, 232);
+    ctx.lineTo(311, 236);
+    ctx.lineTo(315, 231);
+    ctx.lineTo(644, 231);
+    ctx.lineTo(649, 236);
+    ctx.lineTo(657, 232);
+    ctx.lineTo(677, 250);
+    ctx.closePath();
+    ctx.fill();
+
     ctx.fillStyle = "#839078";
     ctx.fillRect(282, 250, 395, 4);
     ctx.fillRect(351, 197, 257, 4);
     ctx.fillRect(376, 174, 207, 3);
     ctx.fillRect(432, 138, 95, 3);
+    ctx.fillStyle = "#a78956";
+    ctx.fillRect(309, 244, 4, 8);
+    ctx.fillRect(646, 244, 4, 8);
+    ctx.fillRect(337, 211, 286, 3);
+    ctx.fillRect(366, 170, 229, 2);
+
+    ctx.fillStyle = "#263b38";
+    ctx.fillRect(326, 279, 13, 31);
+    ctx.fillRect(622, 279, 13, 31);
+    ctx.fillStyle = "#8b815f";
+    ctx.fillRect(324, 276, 17, 3);
+    ctx.fillRect(620, 276, 17, 3);
+    ctx.fillStyle = "rgba(218, 183, 109, .55)";
+    ctx.fillRect(332, 282, 1, 25);
+    ctx.fillRect(628, 282, 1, 25);
 
     for (let x = 340; x <= 611; x += 54) {
       ctx.fillStyle = "#a58b5d";
       ctx.fillRect(x, 273, 12, 72);
       ctx.fillRect(x - 5, 269, 22, 7);
+      ctx.fillRect(x - 3, 286, 18, 2);
+      ctx.fillRect(x - 2, 330, 16, 2);
       ctx.fillStyle = "#273b38";
       ctx.fillRect(x + 3, 281, 6, 62);
     }
@@ -276,6 +309,26 @@
     ctx.beginPath();
     ctx.arc(479, 142, 5, 0, Math.PI * 2);
     ctx.fill();
+    ctx.strokeStyle = "rgba(211, 174, 102, .65)";
+    ctx.lineWidth = 2;
+    for (const x of [324, 635]) {
+      ctx.beginPath();
+      ctx.arc(x, 326, 8, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(x, 320);
+      ctx.lineTo(x, 332);
+      ctx.moveTo(x - 5, 326);
+      ctx.lineTo(x + 5, 326);
+      ctx.stroke();
+    }
+    ctx.fillStyle = "#b99a61";
+    ctx.fillRect(461, 326, 2, 23);
+    ctx.fillRect(497, 326, 2, 23);
+    ctx.fillRect(480, 320, 2, 27);
+    ctx.fillStyle = "rgba(226, 193, 122, .65)";
+    ctx.fillRect(472, 335, 15, 2);
+    ctx.fillRect(468, 341, 23, 2);
   }
 
   function drawPines() {
@@ -303,6 +356,81 @@
     }
   }
 
+  function drawAncientPillars() {
+    drawPillar(169, 236, 119);
+    drawPillar(792, 249, 106);
+    drawPillar(690, 285, 68);
+  }
+
+  function drawPillar(x, top, height) {
+    const foot = top + height;
+    ctx.fillStyle = "#786f56";
+    ctx.fillRect(x - 9, foot - 7, 40, 8);
+    ctx.fillStyle = "#a29670";
+    ctx.fillRect(x - 12, foot - 12, 46, 6);
+    ctx.fillStyle = "#77745b";
+    ctx.fillRect(x - 4, top + 5, 30, height - 15);
+    ctx.fillStyle = "#a39770";
+    ctx.fillRect(x - 8, top, 38, 8);
+    ctx.fillRect(x - 5, top + 9, 32, 4);
+    ctx.fillStyle = "rgba(35, 54, 48, .55)";
+    ctx.fillRect(x + 1, top + 15, 3, height - 30);
+    ctx.fillRect(x + 20, top + 15, 3, height - 30);
+    ctx.fillStyle = "rgba(219, 194, 129, .58)";
+    ctx.fillRect(x + 10, top + 18, 2, height - 38);
+    ctx.fillRect(x - 3, top + 25, 28, 2);
+    ctx.fillRect(x - 3, foot - 20, 28, 2);
+    ctx.fillStyle = "#536755";
+    ctx.fillRect(x - 2, top + height * 0.48, 25, 4);
+  }
+
+  function drawBackgroundCrystals() {
+    drawCrystal(250, 450, 0.72, "#79cdb0");
+    drawCrystal(465, 417, 0.58, "#a2dbc0");
+    drawCrystal(678, 449, 0.68, "#77c9b0");
+    drawCrystal(861, 443, 0.62, "#91d5b9");
+  }
+
+  function drawCrystal(x, y, scale, color) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+    ctx.globalAlpha = 0.78;
+    ctx.shadowColor = color;
+    ctx.shadowBlur = 12;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(0, -13);
+    ctx.lineTo(8, -3);
+    ctx.lineTo(4, 9);
+    ctx.lineTo(-4, 9);
+    ctx.lineTo(-8, -3);
+    ctx.closePath();
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.globalAlpha = 0.55;
+    ctx.fillStyle = "#e0f6d2";
+    ctx.beginPath();
+    ctx.moveTo(0, -9);
+    ctx.lineTo(2, -2);
+    ctx.lineTo(-2, 4);
+    ctx.lineTo(-4, -3);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawGardenMist() {
+    const mist = ctx.createLinearGradient(0, 315, 0, 390);
+    mist.addColorStop(0, "rgba(198, 208, 175, 0)");
+    mist.addColorStop(0.55, "rgba(198, 208, 175, .13)");
+    mist.addColorStop(1, "rgba(198, 208, 175, 0)");
+    ctx.fillStyle = mist;
+    ctx.fillRect(0, 315, WIDTH, 75);
+    ctx.fillStyle = "rgba(209, 195, 146, .09)";
+    ctx.fillRect(0, 379, WIDTH, 4);
+  }
+
   function drawClouds() {
     ctx.fillStyle = "rgba(232, 220, 184, .14)";
     for (const [x, y, scale] of [[160, 94, 1], [570, 82, .7], [833, 113, .9]]) {
@@ -325,26 +453,105 @@
       ctx.fillRect(x, 496, 13, 3);
       ctx.fillRect(x + 8, 512, 16, 2);
     }
+
+    for (let row = 0; row < 3; row += 1) {
+      const y = 491 + row * 15;
+      const offset = row % 2 ? 18 : 0;
+      for (let x = -offset; x < WIDTH; x += 58) {
+        ctx.fillStyle = "rgba(25, 42, 38, .42)";
+        ctx.fillRect(x + 2, y + 2, 54, 12);
+        ctx.fillStyle = row === 0 ? "#64715d" : "#596956";
+        ctx.fillRect(x + 3, y, 52, 11);
+        ctx.fillStyle = "rgba(194, 181, 137, .28)";
+        ctx.fillRect(x + 5, y + 1, 47, 1);
+        ctx.fillStyle = "rgba(30, 48, 40, .35)";
+        ctx.fillRect(x + 27, y + 4, 1, 6);
+      }
+    }
+
+    ctx.fillStyle = "#8b936e";
+    for (let x = 8; x < WIDTH; x += 47) {
+      ctx.fillRect(x, 482, 24, 2);
+      ctx.fillStyle = "rgba(116, 159, 105, .6)";
+      ctx.fillRect(x + 5, 478, 2, 5);
+      ctx.fillRect(x + 10, 479, 2, 4);
+      ctx.fillStyle = "#8b936e";
+    }
   }
 
   function drawPlatforms() {
     for (const platform of platforms) {
-      ctx.fillStyle = "#526957";
+      ctx.fillStyle = "#394f45";
       ctx.fillRect(platform.x, platform.y, platform.w, platform.h);
+      ctx.fillStyle = "#526b57";
+      ctx.fillRect(platform.x + 2, platform.y + 10, platform.w - 4, platform.h - 10);
       ctx.fillStyle = "#9c9b73";
-      ctx.fillRect(platform.x, platform.y, platform.w, 7);
-      ctx.fillStyle = "#75866a";
-      ctx.fillRect(platform.x, platform.y + 7, platform.w, 4);
+      ctx.fillRect(platform.x, platform.y, platform.w, 5);
+      ctx.fillStyle = "#8db184";
+      ctx.fillRect(platform.x + 2, platform.y + 5, platform.w - 4, 3);
+      ctx.fillStyle = "#718766";
+      ctx.fillRect(platform.x + 2, platform.y + 8, platform.w - 4, 4);
       ctx.fillStyle = "rgba(22, 43, 38, .44)";
       for (let x = platform.x + 14; x < platform.x + platform.w; x += 38) {
-        ctx.fillRect(x, platform.y + 24, 2, Math.max(0, platform.h - 30));
+        ctx.fillRect(x, platform.y + 21, 2, Math.max(0, platform.h - 30));
+        ctx.fillStyle = "rgba(196, 184, 132, .2)";
+        ctx.fillRect(x + 4, platform.y + 22, 1, Math.max(0, platform.h - 34));
+        ctx.fillStyle = "rgba(22, 43, 38, .44)";
       }
-      ctx.fillStyle = "rgba(221, 193, 128, .22)";
-      ctx.fillRect(platform.x + 4, platform.y + 14, Math.max(0, platform.w - 8), 2);
+      ctx.fillStyle = "rgba(221, 193, 128, .32)";
+      ctx.fillRect(platform.x + 5, platform.y + 15, Math.max(0, platform.w - 10), 2);
+      ctx.fillStyle = "#b8aa78";
+      ctx.fillRect(platform.x + 8, platform.y + 27, 8, 2);
+      ctx.fillRect(platform.x + platform.w - 16, platform.y + 27, 8, 2);
+      ctx.fillStyle = "rgba(40, 64, 51, .38)";
+      for (let x = platform.x + 29; x < platform.x + platform.w - 8; x += 38) {
+        ctx.fillRect(x, platform.y + 43, 1, Math.max(0, platform.h - 50));
+      }
     }
 
+    drawTerracePlants();
     for (const x of lanterns) drawLantern(x, 459);
     drawShrine();
+  }
+
+  function drawTerracePlants() {
+    const plantSites = [
+      [18, 468, 0.78], [211, 468, 0.68],
+      [286, 407, 0.7], [430, 407, 0.68],
+      [496, 346, 0.7], [650, 346, 0.7],
+      [716, 397, 0.68], [842, 397, 0.62]
+    ];
+    for (const [x, y, scale] of plantSites) drawPlant(x, y, scale);
+  }
+
+  function drawPlant(x, y, scale) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+    ctx.fillStyle = "#344b3b";
+    ctx.beginPath();
+    ctx.ellipse(0, -2, 11, 3, 0, 0, Math.PI * 2);
+    ctx.fill();
+    for (let i = 0; i < 5; i += 1) {
+      const side = i % 2 ? -1 : 1;
+      const height = 11 + (i % 3) * 4;
+      const spread = side * (4 + Math.floor(i / 2) * 4);
+      ctx.strokeStyle = i % 2 ? "#79a36e" : "#91b878";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, -3);
+      ctx.quadraticCurveTo(spread * 0.45, -height * 0.45, spread, -height);
+      ctx.stroke();
+      ctx.fillStyle = i % 2 ? "#628e62" : "#83aa70";
+      ctx.beginPath();
+      ctx.ellipse(spread, -height, 4, 2, side * 0.42, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.fillStyle = "#d5b66f";
+    ctx.beginPath();
+    ctx.arc(0, -17, 2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
   }
 
   function drawLantern(x, y) {
